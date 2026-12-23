@@ -3,7 +3,7 @@ import {
   ActivityIndicator, Pressable, RefreshControl, ScrollView, StatusBar,
   StyleSheet, Text, TextInput, View, useWindowDimensions,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 type Tab = 'Home' | 'Watchlist' | 'Portfolio' | 'Orders' | 'Profile';
 type Quote = { symbol: string; price: number; change: number; changePercent: number; currency: string; marketState?: string };
@@ -157,7 +157,7 @@ export default function App() {
     )}
   </ScrollView>;
 
-  return <SafeAreaView style={styles.safe}>
+  return <SafeAreaProvider><SafeAreaView style={styles.safe}>
     <StatusBar barStyle="dark-content" backgroundColor="#F4F5F2" />
     <View style={styles.topBar}><View style={styles.brandMark}><Text style={styles.brandA}>A</Text></View><Text style={styles.brandName}>ACE <Text style={styles.brandAccent}>IT</Text></Text><View style={styles.topSpacer} /><View style={styles.marketStatus}><View style={styles.statusDot} /><Text style={styles.statusText}>{API_URL ? 'FEED STATUS' : 'DEMO MODE'}</Text></View></View>
     <View style={styles.main}>{tab === 'Home' ? renderHome() : tab === 'Watchlist' ? renderWatchlist() : tab === 'Portfolio' ? renderPortfolio() : tab === 'Orders' ? renderOrders() : renderProfile()}</View>
