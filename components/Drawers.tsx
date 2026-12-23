@@ -1427,11 +1427,71 @@ export const Drawers: React.FC<DrawersProps> = ({
           activeAsset === 'Stocks'
             ? instruments.filter((i) => i.assetClass === 'Stocks')
             : instruments.filter((i) => i.assetClass === activeAsset);
+        const movers = filtered.length > 0 ? filtered : instruments;
+        const advances = movers.filter((item) => item.changePercent >= 0).length;
+        const declines = movers.length - advances;
+        const averageMove = movers.length
+          ? movers.reduce((sum, item) => sum + item.changePercent, 0) / movers.length
+          : 0;
+        const workspaceTitle =
+          activeAsset === 'Stocks'
+            ? 'Indian equities'
+            : activeAsset === 'Crypto'
+            ? 'Crypto assets'
+            : activeAsset === 'MF/ETF'
+            ? 'Funds & ETFs'
+            : 'US equities';
+        const workspaceCaption =
+          activeAsset === 'Stocks'
+            ? 'NSE · BSE MARKET UNIVERSE'
+            : activeAsset === 'Crypto'
+            ? 'DIGITAL ASSET UNIVERSE'
+            : activeAsset === 'MF/ETF'
+            ? 'ETF MARKET UNIVERSE'
+            : 'NASDAQ · NYSE MARKET UNIVERSE';
+        const avgUp = averageMove >= 0;
         return (
-          <div className="space-y-2">
-            {(filtered.length > 0 ? filtered : instruments).map((item) =>
-              renderInstrumentRow(item, true),
-            )}
+          <div className="space-y-3">
+            <section className="relative overflow-hidden rounded-[24px] border border-white/10 bg-[#111216] p-4 text-white shadow-[0_14px_32px_rgba(13,14,18,0.18)]">
+              <div className="pointer-events-none absolute -right-8 -top-12 h-36 w-36 rounded-full bg-[#8E2E42]/45 blur-3xl" />
+              <div className="pointer-events-none absolute -bottom-16 left-8 h-28 w-28 rounded-full bg-[#5475D8]/25 blur-3xl" />
+              <div className="relative z-10 flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-[8px] font-extrabold tracking-[0.2em] text-white/50">{workspaceCaption}</p>
+                  <h2 className="mt-1 text-[20px] font-extrabold tracking-[-0.05em]">{workspaceTitle}</h2>
+                  <p className="mt-0.5 text-[10px] font-medium text-white/55">{movers.length} instruments in this workspace</p>
+                </div>
+                <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[8px] font-extrabold tracking-[0.12em] text-white/80 backdrop-blur-md">
+                  ACE MARKET
+                </span>
+              </div>
+              <div className="relative z-10 mt-4 grid grid-cols-3 gap-2">
+                <div className="rounded-[15px] border border-white/10 bg-white/[0.07] px-2.5 py-2">
+                  <p className="text-[8px] font-semibold text-white/45">Average move</p>
+                  <p className={`mt-1 font-mono text-[13px] font-bold tabular-nums ${avgUp ? 'text-[#86EFAC]' : 'text-[#FDA4AF]'}`}>
+                    {avgUp ? '+' : ''}{averageMove.toFixed(2)}%
+                  </p>
+                </div>
+                <div className="rounded-[15px] border border-white/10 bg-white/[0.07] px-2.5 py-2">
+                  <p className="text-[8px] font-semibold text-white/45">Advancing</p>
+                  <p className="mt-1 font-mono text-[13px] font-bold tabular-nums text-[#86EFAC]">{advances}</p>
+                </div>
+                <div className="rounded-[15px] border border-white/10 bg-white/[0.07] px-2.5 py-2">
+                  <p className="text-[8px] font-semibold text-white/45">Declining</p>
+                  <p className="mt-1 font-mono text-[13px] font-bold tabular-nums text-[#FDA4AF]">{declines}</p>
+                </div>
+              </div>
+            </section>
+            <div className="flex items-center justify-between px-1">
+              <div>
+                <p className="text-[12px] font-extrabold tracking-[-0.02em] text-[#17181D]">Explore market</p>
+                <p className="text-[9px] font-medium text-[#85868B]">Tap any instrument to open its chart</p>
+              </div>
+              <span className="rounded-full bg-white/75 px-2.5 py-1 text-[9px] font-bold text-[#686A70] shadow-sm">{movers.length} assets</span>
+            </div>
+            <div className="space-y-2">
+              {movers.map((item) => renderInstrumentRow(item, true))}
+            </div>
           </div>
         );
       }
