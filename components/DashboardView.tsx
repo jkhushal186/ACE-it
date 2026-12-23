@@ -187,6 +187,60 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     ? 'EXCHANGE TRADED FUNDS'
     : 'US EQUITIES';
 
+
+  if (activeAsset === 'Crypto') {
+    const cryptoRecentlyViewed = recentlyViewed.filter((item) => item.assetClass === 'Crypto');
+    return (
+      <div className="crypto-terminal relative flex h-full w-full flex-col overflow-hidden bg-[#070B14] text-white animate-screen-enter">
+        <div className="pointer-events-none absolute -right-24 -top-20 h-64 w-64 rounded-full bg-cyan-400/10 blur-[90px]" />
+        <div className="pointer-events-none absolute -left-24 bottom-20 h-64 w-64 rounded-full bg-violet-500/10 blur-[90px]" />
+        <header className="relative z-10 flex items-center justify-between border-b border-white/10 px-4 pb-3 pt-4">
+          <button type="button" onClick={onGoToAssets} className="flex items-center gap-2.5 rounded-xl text-left" aria-label="Change market">
+            <AceCrest className="h-9 w-8" leftRayColor="#22D3EE" rightRayColor="#F8FAFC" />
+            <span><AceWordmark size="sm" /><span className="mt-0.5 block text-[8px] font-bold tracking-[0.2em] text-cyan-300">CRYPTO MARKET</span></span>
+          </button>
+          <div className="flex items-center gap-2">
+            <button type="button" onClick={() => onOpenDrawer('watchlist')} className="rounded-xl border border-white/10 bg-white/[0.06] p-2.5 text-cyan-200" aria-label="Crypto watchlist"><Bookmark className="h-4 w-4" /></button>
+            <button type="button" onClick={() => onOpenDrawer('profile')} className="rounded-xl border border-white/10 bg-white/[0.06] p-2.5 text-white" aria-label="Profile"><User className="h-4 w-4" /></button>
+          </div>
+        </header>
+        <main className="relative z-10 min-h-0 flex-1 overflow-y-auto px-3.5 pb-24 pt-4 no-scrollbar">
+          <div className="mb-3 flex items-end justify-between">
+            <div><p className="text-[9px] font-bold tracking-[0.2em] text-cyan-300">24/7 DIGITAL ASSETS</p><h1 className="mt-1 text-[22px] font-extrabold tracking-tight text-white">Crypto overview</h1></div>
+            <span className="mb-1 inline-flex items-center gap-1.5 rounded-full border border-emerald-300/20 bg-emerald-300/10 px-2.5 py-1 text-[8px] font-bold text-emerald-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> MARKET OPEN</span>
+          </div>
+          <section className="mb-4">
+            <div className="mb-2 flex items-center justify-between px-0.5"><h2 className="text-[12px] font-bold text-white">Market watch</h2><span className="text-[9px] text-slate-400">{assetItems.length} assets</span></div>
+            {assetItems.length ? <div className="grid grid-cols-2 gap-2">
+              {assetItems.map((item) => {
+                const positive = item.changePercent >= 0;
+                return <button key={item.id} type="button" onClick={() => onOpenInstrument(item.id)} className="rounded-[17px] border border-white/10 bg-[#111A2A]/90 p-3 text-left shadow-[0_8px_20px_rgba(0,0,0,0.2)] transition hover:border-cyan-300/30 active:scale-[0.98]">
+                  <div className="flex items-center justify-between gap-1"><span className="truncate text-[12px] font-extrabold text-white">{item.shortName}</span><span className="rounded-md bg-white/[0.06] px-1.5 py-1 text-[8px] font-bold text-cyan-200">{item.symbol}</span></div>
+                  <div className="mt-3 font-mono text-[15px] font-bold text-white">{item.currency}{item.price.toLocaleString('en-IN',{maximumFractionDigits:4})}</div>
+                  <div className={`mt-1 text-[10px] font-bold ${positive ? 'text-emerald-400' : 'text-rose-400'}`}>{positive ? '+' : ''}{item.changePercent.toFixed(2)}%</div>
+                </button>;
+              })}
+            </div> : <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 text-center text-[11px] text-slate-400">No crypto instruments are available yet.</div>}
+          </section>
+          <section className="mb-3">
+            <div className="mb-2 flex items-center justify-between px-0.5"><h2 className="text-[12px] font-bold text-white">Recently viewed</h2><span className="text-[9px] text-slate-500">Crypto only</span></div>
+            {cryptoRecentlyViewed.length ? <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">{cryptoRecentlyViewed.map((item) => <button key={item.id} type="button" onClick={() => onOpenInstrument(item.id)} className="min-w-[112px] rounded-xl border border-white/10 bg-[#111A2A] px-3 py-2.5 text-left"><span className="block text-[11px] font-bold text-white">{item.symbol}</span><span className="mt-1 block text-[10px] text-slate-400">{item.currency}{item.price.toLocaleString('en-IN',{maximumFractionDigits:4})}</span></button>)}</div> : <p className="rounded-xl border border-dashed border-white/10 px-3 py-3 text-[10px] text-slate-500">Your recently viewed crypto assets will appear here.</p>}
+          </section>
+          {cryptoSection && <section className="mt-4 rounded-2xl border border-cyan-300/20 bg-[#101A2B] p-4">
+            <div className="mb-2 flex items-center justify-between"><h2 className="text-[13px] font-bold text-white">{cryptoSection === 'upcoming' ? 'Upcoming Altcoins' : 'Crypto News'}</h2><button type="button" onClick={() => setCryptoSection(null)} className="rounded-lg p-1 text-slate-400 hover:bg-white/10" aria-label="Close"><X className="h-4 w-4" /></button></div>
+            <p className="text-[10px] leading-relaxed text-slate-400">{cryptoSection === 'upcoming' ? 'No verified upcoming listings are available yet. Only confirmed announcements will be shown here.' : 'A verified crypto news feed is not connected yet. News headlines will appear here when a trusted source is connected.'}</p>
+          </section>}
+        </main>
+        <nav className="absolute inset-x-3 bottom-3 z-20 grid grid-cols-4 gap-1 rounded-[18px] border border-white/10 bg-[#111A2A]/95 p-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-xl">
+          <button type="button" onClick={() => onOpenDrawer('funds')} className="flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-cyan-200 hover:bg-white/[0.07]"><Wallet className="h-4 w-4" /><span className="text-[10px] font-bold">Wallet</span></button>
+          <button type="button" onClick={() => setCryptoSection('upcoming')} className="flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-slate-200 hover:bg-white/[0.07]"><Sparkles className="h-4 w-4" /><span className="text-[10px] font-bold">Upcoming</span></button>
+          <button type="button" onClick={() => onOpenDrawer('quicktrade')} className="flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-slate-200 hover:bg-white/[0.07]"><Rocket className="h-4 w-4" /><span className="text-[10px] font-bold">Futures</span></button>
+          <button type="button" onClick={() => setCryptoSection('news')} className="flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-slate-200 hover:bg-white/[0.07]"><Newspaper className="h-4 w-4" /><span className="text-[10px] font-bold">News</span></button>
+        </nav>
+      </div>
+    );
+  }
+
   return (
     <div className={`relative w-full h-full ${activeAsset === "Crypto" ? "crypto-dashboard bg-[#070A12]" : "bg-[#EDEFD9]"} flex flex-col justify-between overflow-hidden animate-screen-enter`}>
       {/* Subtle Smooth Background Artwork (kept low, soft, and seamlessly blended into cream) */}
@@ -686,28 +740,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
         <div className="h-[env(safe-area-inset-bottom,2px)]" />
       </div>
-      {activeAsset === "Crypto" && (
-        <>
-          {cryptoSection && (
-            <div className="absolute inset-x-3 bottom-[76px] z-[55] rounded-[24px] border border-cyan-300/20 bg-[#101725]/95 p-4 text-white shadow-[0_18px_60px_rgba(0,0,0,0.55)] backdrop-blur-2xl animate-fade-in">
-              <div className="mb-3 flex items-center justify-between">
-                <div className="flex items-center gap-2">{cryptoSection === "upcoming" ? <Sparkles className="h-4 w-4 text-cyan-300" /> : <Newspaper className="h-4 w-4 text-cyan-300" />}<h3 className="text-[14px] font-extrabold">{cryptoSection === "upcoming" ? "Upcoming Altcoins" : "Crypto News"}</h3></div>
-                <button type="button" onClick={() => setCryptoSection(null)} className="rounded-full p-1.5 text-white/60 hover:bg-white/10" aria-label="Close"><X className="h-4 w-4" /></button>
-              </div>
-              <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-3 py-4 text-center">
-                <p className="text-[12px] font-bold text-white/85">{cryptoSection === "upcoming" ? "No verified upcoming listings yet" : "Live crypto news feed is not connected yet"}</p>
-                <p className="mt-1.5 text-[10px] leading-relaxed text-white/45">{cryptoSection === "upcoming" ? "We’ll show a coin only after its listing announcement and source are verified." : "Headlines will appear here once a reliable news source is connected. No placeholder headlines."}</p>
-              </div>
-            </div>
-          )}
-          <nav className="absolute inset-x-3 bottom-3 z-[60] grid grid-cols-4 gap-1 rounded-[22px] border border-white/10 bg-[#0D1320]/95 p-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-2xl">
-            <button type="button" onClick={() => { setCryptoSection(null); onOpenDrawer("funds"); }} className="flex flex-col items-center justify-center gap-1 rounded-[16px] py-2 text-cyan-200 hover:bg-white/[0.08]"><Wallet className="h-[18px] w-[18px]" /><span className="text-[9px] font-bold">Wallet</span></button>
-            <button type="button" onClick={() => setCryptoSection("upcoming")} className={`flex flex-col items-center justify-center gap-1 rounded-[16px] py-2 ${cryptoSection === "upcoming" ? "bg-cyan-300/15 text-cyan-200" : "text-white/65 hover:bg-white/[0.08]"}`}><Sparkles className="h-[18px] w-[18px]" /><span className="text-[9px] font-bold">Upcoming</span></button>
-            <button type="button" onClick={() => { setCryptoSection(null); onOpenDrawer("quicktrade"); }} className="flex flex-col items-center justify-center gap-1 rounded-[16px] py-2 text-white/65 hover:bg-white/[0.08]"><Rocket className="h-[18px] w-[18px]" /><span className="text-[9px] font-bold">Futures</span></button>
-            <button type="button" onClick={() => setCryptoSection("news")} className={`flex flex-col items-center justify-center gap-1 rounded-[16px] py-2 ${cryptoSection === "news" ? "bg-cyan-300/15 text-cyan-200" : "text-white/65 hover:bg-white/[0.08]"}`}><Newspaper className="h-[18px] w-[18px]" /><span className="text-[9px] font-bold">News</span></button>
-          </nav>
-        </>
-      )}
+
     </div>
   );
 };
