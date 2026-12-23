@@ -196,8 +196,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="pointer-events-none absolute -left-24 bottom-20 h-64 w-64 rounded-full bg-violet-500/10 blur-[90px]" />
         <header className="relative z-10 flex items-center justify-between border-b border-white/10 px-4 pb-3 pt-4">
           <button type="button" onClick={onGoToAssets} className="flex items-center gap-2.5 rounded-xl text-left" aria-label="Change market">
-            <AceCrest className="h-9 w-8" leftRayColor="#22D3EE" rightRayColor="#F8FAFC" />
-            <span><AceWordmark size="sm" /><span className="mt-0.5 block text-[8px] font-bold tracking-[0.2em] text-cyan-300">CRYPTO MARKET</span></span>
+            <AceCrest className="crypto-crest h-9 w-8" leftRayColor="#22D3EE" rightRayColor="#F8FAFC" />
+            <span><AceWordmark size="sm" className="!text-white" /><span className="mt-0.5 block text-[8px] font-bold tracking-[0.2em] text-cyan-300">CRYPTO MARKET</span></span>
           </button>
           <div className="flex items-center gap-2">
             <button type="button" onClick={() => onOpenDrawer('watchlist')} className="rounded-xl border border-white/10 bg-white/[0.06] p-2.5 text-cyan-200" aria-label="Crypto watchlist"><Bookmark className="h-4 w-4" /></button>
