@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { AssetSelectView } from './components/AssetSelectView';
-import { MarketCategoryView } from './components/MarketCategoryView';
 import { DashboardView } from './components/DashboardView';
 import { Drawers } from './components/Drawers';
 import { SplashView } from './components/SplashView';
@@ -626,18 +625,6 @@ export default function App() {
                 setActiveAsset(asset);
                 setActiveCategory(null);
                 setFanOpen(false);
-                setScreen('categories');
-              }}
-            />
-          )}
-
-          {screen === 'categories' && (
-            <MarketCategoryView
-              activeAsset={activeAsset}
-              instruments={instruments}
-              onBack={() => setScreen('assets')}
-              onSelectCategory={(category) => {
-                setActiveCategory(category);
                 setScreen('dashboard');
               }}
             />
@@ -646,11 +633,11 @@ export default function App() {
           {screen === 'dashboard' && (
             <DashboardView
               activeAsset={activeAsset}
-              activeCategory={activeCategory}
-              onChangeCategory={() => setScreen('categories')}
+              activeCategory={activeAsset === 'Crypto' ? null : activeCategory}
+              onChangeCategory={() => setScreen('assets')}
               indices={indices}
               instruments={instruments}
-              recentlyViewed={recentlyViewedInstruments}
+              recentlyViewed={recentlyViewedInstruments.filter((item) => item.assetClass === activeAsset)}
               topSectors={topSectors}
               underperformingSectors={underSectors}
               fanOpen={fanOpen}
