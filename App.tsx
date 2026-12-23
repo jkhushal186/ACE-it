@@ -582,7 +582,7 @@ export default function App() {
                   nominee: prev?.nominee || '',
                   kycComplete: prev?.kycComplete ?? false,
                 }));
-                setScreen('dashboard');
+                setScreen('assets');
                 setFanOpen(false);
                 setOnboardingMode(false);
                 triggerRocketBoost();
@@ -603,7 +603,7 @@ export default function App() {
                   nominee: prev?.nominee || '',
                   kycComplete: prev?.kycComplete ?? false,
                 }));
-                setScreen('dashboard');
+                setScreen('assets');
                 setFanOpen(false);
                 setOnboardingMode(false);
                 triggerRocketBoost();
@@ -611,7 +611,7 @@ export default function App() {
               }}
               onGuestLogin={() => {
                 handleGuestLogin();
-                setScreen('dashboard');
+                setScreen('assets');
                 setFanOpen(false);
               }}
             />
