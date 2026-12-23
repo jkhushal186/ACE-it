@@ -18,6 +18,10 @@
     "splash": {
       "backgroundColor": "#111827"
     },
-    "plugins": []
+    "plugins": [],
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    }
   }
 }
