@@ -483,3 +483,14 @@ body,
     transition-duration: 0.15s;
   }
 }
+
+
+/* Dedicated dark terminal skin for the Crypto dashboard */
+.crypto-dashboard { background: #070A12 !important; color: #F4F7FF; }
+.crypto-dashboard > .pointer-events-none { opacity: 0 !important; }
+.crypto-dashboard [class*="bg-[#EDEFD9]"] { background-color: #070A12 !important; }
+.crypto-dashboard [class*="bg-white"] { background-color: rgba(18, 27, 42, 0.82) !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+.crypto-dashboard [class*="text-[#0D0E12]"], .crypto-dashboard [class*="text-[#111216]"], .crypto-dashboard [class*="text-[#202127]"] { color: #F1F5F9 !important; }
+.crypto-dashboard [class*="text-[#6B7280]"], .crypto-dashboard [class*="text-[#686A68]"], .crypto-dashboard [class*="text-[#777980]"], .crypto-dashboard [class*="text-[#85868B]"] { color: #94A3B8 !important; }
+.crypto-dashboard [class*="border-white"] { border-color: rgba(148, 163, 184, 0.18) !important; }
+.crypto-dashboard input { color: #F8FAFC; background: #111827; }
