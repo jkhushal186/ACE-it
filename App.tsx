@@ -744,7 +744,7 @@ export default function App() {
         <TradeSheet
           key={selectedInstrument.id}
           instrument={selectedInstrument}
-          allInstruments={instruments}
+          allInstruments={activeAsset === "Crypto" ? instruments.filter((item) => item.assetClass === "Crypto") : instruments}
           allSectors={[...topSectors, ...underSectors]}
           isWatched={watchlistIds.includes(selectedInstrument.id)}
           onToggleWatch={handleToggleWatch}
@@ -759,16 +759,16 @@ export default function App() {
       <Drawers
         activeDrawer={activeDrawer}
         onClose={() => setActiveDrawer(null)}
-        instruments={instruments}
-        indices={indices}
-        watchlistIds={watchlistIds}
+        instruments={activeAsset === "Crypto" ? instruments.filter((item) => item.assetClass === "Crypto") : instruments}
+        indices={activeAsset === "Crypto" ? [] : indices}
+        watchlistIds={watchlistIds.filter((id) => activeAsset !== "Crypto" || instruments.some((item) => item.id === id && item.assetClass === "Crypto"))}
         onToggleWatch={handleToggleWatch}
         onOpenInstrument={handleOpenInstrument}
         onOpenRemoteInstrument={handleOpenRemoteInstrument}
-        positions={positions}
+        positions={activeAsset === "Crypto" ? positions.filter((position) => instruments.some((item) => item.id === position.instrumentId && item.assetClass === "Crypto")) : positions}
         onSquareOff={handleSquareOff}
         onSquareOffAll={handleSquareOffAll}
-        orders={orders}
+        orders={activeAsset === "Crypto" ? orders.filter((order) => instruments.some((item) => item.id === order.instrumentId && item.assetClass === "Crypto")) : orders}
         onCancelOrder={handleCancelOrder}
         events={MARKET_EVENTS}
         ipos={ipos}
