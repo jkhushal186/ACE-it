@@ -632,6 +632,7 @@ export default function App() {
             <DashboardView
               activeAsset={activeAsset}
               indices={indices}
+              instruments={instruments}
               recentlyViewed={recentlyViewedInstruments}
               topSectors={topSectors}
               underperformingSectors={underSectors}
