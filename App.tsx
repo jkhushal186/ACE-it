@@ -635,8 +635,8 @@ export default function App() {
               activeAsset={activeAsset}
               activeCategory={activeAsset === 'Crypto' ? null : activeCategory}
               onChangeCategory={() => setScreen('assets')}
-              indices={indices}
-              instruments={instruments}
+              indices={activeAsset === 'Stocks' ? indices : []}
+              instruments={instruments.filter((item) => item.assetClass === activeAsset)}
               recentlyViewed={recentlyViewedInstruments.filter((item) => item.assetClass === activeAsset)}
               topSectors={topSectors}
               underperformingSectors={underSectors}
