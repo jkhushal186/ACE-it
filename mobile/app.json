@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "ACE IT",
+    "slug": "ace-it-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.aceit.broking"
+    },
+    "android": {
+      "package": "com.aceit.broking",
+      "adaptiveIcon": {
+        "backgroundColor": "#111827"
+      }
+    },
+    "splash": {
+      "backgroundColor": "#111827"
+    },
+    "plugins": []
+  }
+}
