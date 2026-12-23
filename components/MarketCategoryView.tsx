@@ -114,7 +114,7 @@ export const MarketCategoryView: React.FC<MarketCategoryViewProps> = ({
                 <span className="block text-[13px] font-extrabold tracking-[-0.025em]">{category.name}</span>
                 <span className="mt-1 block text-[9px] leading-snug text-white/45">{category.subtitle}</span>
                 <span className="mt-3 flex items-center justify-between text-[9px] font-bold text-white/65">
-                  <span>{count ? `${count} instruments` : 'Coming soon'}</span>
+                  <span>{count ? `${count} instruments` : 'No listings yet'}</span>
                   <span className="text-white/80">↗</span>
                 </span>
               </span>
