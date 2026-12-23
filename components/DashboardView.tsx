@@ -171,13 +171,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   };
   const marketItems = (activeAsset === 'Stocks' && !activeCategory ? indices : assetItems)
     .filter((item) => !activeCategory || categoryForInstrument(item) === activeCategory);
-  const marketHeading = activeAsset === 'Stocks'
+  const marketHeading = activeCategory || (activeAsset === 'Stocks'
     ? 'Indian market'
     : activeAsset === 'Crypto'
     ? 'Crypto market'
     : activeAsset === 'MF/ETF'
     ? 'Funds & ETFs'
-    : 'US market';
+    : 'US market');
   const marketDescriptor = activeAsset === 'Stocks'
     ? 'INDICES · NSE / BSE'
     : activeAsset === 'Crypto'
@@ -213,7 +213,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
           <button
             type="button"
-            onClick={onGoToAssets}
+            onClick={onChangeCategory}
             className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center min-h-[40px] min-w-[40px] cursor-pointer active:scale-95 transition-transform"
             aria-label="Change market category"
           >
