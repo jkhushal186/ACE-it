@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   ArrowLeft, Bitcoin, Blocks, ChartNoAxesCombined, Coins, Gem,
-  Layers3, Landmark, Network, Pickaxe, ShieldCheck, Sparkles,
+  Layers3, Landmark, Network, ShieldCheck, Sparkles,
 } from 'lucide-react';
 import type { AssetClass, Instrument } from '../types/trading';
 
