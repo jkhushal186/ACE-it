@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator, Pressable, RefreshControl, ScrollView, StatusBar,
-  StyleSheet, Text, TextInput, View,
+  StyleSheet, Text, TextInput, View, useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -43,6 +43,9 @@ function NavItem({ label, active, onPress }: { label: Tab; active: boolean; onPr
 }
 
 export default function App() {
+  const { width: screenWidth } = useWindowDimensions();
+  const compact = screenWidth < 380;
+  const wide = screenWidth >= 700;
   const [tab, setTab] = useState<Tab>('Home');
   const [quotes, setQuotes] = useState<QuoteMap>({});
   const [loading, setLoading] = useState(false);
@@ -82,7 +85,7 @@ export default function App() {
 
   const quoteCard = (name: string, symbol: string) => {
     const q = quotes[symbol];
-    return <View key={symbol} style={styles.indexCard}>
+    return <View key={symbol} style={[styles.indexCard, compact && styles.compactIndexCard]}>
       <Text style={styles.mutedSmall}>{name}</Text>
       <Text style={styles.indexValue}>{q ? money(q.price, q.currency) : '—'}</Text>
       <Change value={q?.changePercent} />
@@ -90,7 +93,7 @@ export default function App() {
   };
 
   const renderHome = () => <ScrollView
-    contentContainerStyle={styles.scrollContent}
+    contentContainerStyle={[styles.scrollContent, wide && styles.wideContent, compact && styles.compactContent]}
     refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); loadQuotes(); }} />}
     showsVerticalScrollIndicator={false}
   >
@@ -106,7 +109,7 @@ export default function App() {
       <View style={styles.heroFoot}><Text style={styles.heroFootLabel}>ACCOUNT VALUE</Text><Text style={styles.heroFootValue}>Demo account · Not real funds</Text></View>
     </View>
     <View style={styles.sectionHead}><Text style={styles.sectionTitle}>Market indices</Text><Text style={styles.mutedSmall}>{loading ? 'Updating…' : 'Indicative quotes'}</Text></View>
-    <View style={styles.indexGrid}>{INDICES.map(item => quoteCard(item.name, item.symbol))}</View>
+    <View style={[styles.indexGrid, compact && styles.compactIndexGrid]}>{INDICES.map(item => quoteCard(item.name, item.symbol))}</View>
     {!API_URL && <View style={styles.notice}><Text style={styles.noticeTitle}>Market feed not connected</Text><Text style={styles.noticeBody}>Set EXPO_PUBLIC_API_URL to your secured market-data API to show quotes. No sample prices are shown as live data.</Text></View>}
     <View style={styles.sectionHead}><Text style={styles.sectionTitle}>Your watchlist</Text><Pressable onPress={() => setTab('Watchlist')}><Text style={styles.link}>View all</Text></Pressable></View>
     {STARTER_WATCHLIST.map(item => {
@@ -120,7 +123,7 @@ export default function App() {
     <Text style={styles.disclaimer}>Market information is indicative and may be delayed. This app is currently a paper-trading prototype, not a live brokerage account.</Text>
   </ScrollView>;
 
-  const renderWatchlist = () => <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+  const renderWatchlist = () => <ScrollView contentContainerStyle={[styles.scrollContent, wide && styles.wideContent, compact && styles.compactContent]} showsVerticalScrollIndicator={false}>
     <Text style={styles.eyebrow}>YOUR MARKET RADAR</Text><Text style={styles.heading}>Watchlist</Text>
     <TextInput value={query} onChangeText={setQuery} placeholder="Search your watchlist" placeholderTextColor="#8A8F98" style={styles.search} />
     {filteredWatchlist.map(item => {
@@ -135,18 +138,18 @@ export default function App() {
     <Text style={styles.disclaimer}>Quotes appear only when a market-data API is configured.</Text>
   </ScrollView>;
 
-  const renderPortfolio = () => <ScrollView contentContainerStyle={styles.scrollContent}>
+  const renderPortfolio = () => <ScrollView contentContainerStyle={[styles.scrollContent, wide && styles.wideContent, compact && styles.compactContent]}>
     <Text style={styles.eyebrow}>YOUR INVESTMENTS</Text><Text style={styles.heading}>Portfolio</Text>
     <View style={styles.emptyCard}><Text style={styles.emptyIcon}>◫</Text><Text style={styles.emptyTitle}>Your portfolio starts here</Text><Text style={styles.emptyBody}>Holdings, positions and P&amp;L will appear here after the paper-trading ledger is enabled.</Text></View>
     <View style={styles.notice}><Text style={styles.noticeTitle}>Demo environment</Text><Text style={styles.noticeBody}>No real orders, funds or holdings are connected yet.</Text></View>
   </ScrollView>;
 
-  const renderOrders = () => <ScrollView contentContainerStyle={styles.scrollContent}>
+  const renderOrders = () => <ScrollView contentContainerStyle={[styles.scrollContent, wide && styles.wideContent, compact && styles.compactContent]}>
     <Text style={styles.eyebrow}>ACTIVITY</Text><Text style={styles.heading}>Orders</Text>
     <View style={styles.emptyCard}><Text style={styles.emptyIcon}>⇄</Text><Text style={styles.emptyTitle}>No orders yet</Text><Text style={styles.emptyBody}>Order history will be available here. Live order placement is disabled until a broker integration is approved and secured.</Text></View>
   </ScrollView>;
 
-  const renderProfile = () => <ScrollView contentContainerStyle={styles.scrollContent}>
+  const renderProfile = () => <ScrollView contentContainerStyle={[styles.scrollContent, wide && styles.wideContent, compact && styles.compactContent]}>
     <Text style={styles.eyebrow}>ACCOUNT</Text><Text style={styles.heading}>Profile</Text>
     <View style={styles.profileCard}><View style={styles.avatarLarge}><Text style={styles.avatarText}>A</Text></View><Text style={styles.profileName}>ACE IT Member</Text><Text style={styles.mutedSmall}>Demo profile</Text></View>
     {['Personal details', 'Security & devices', 'Notifications', 'Help & support', 'Legal & disclosures'].map(label =>
@@ -166,7 +169,7 @@ export default function App() {
 
 const styles = StyleSheet.create({
   safe:{flex:1,backgroundColor:'#F4F5F2'},
-  topBar:{height:58,flexDirection:'row',alignItems:'center',paddingHorizontal:20,borderBottomWidth:1,borderBottomColor:'#E6E8E2',backgroundColor:'#F4F5F2'},
+  topBar:{minHeight:58,flexDirection:'row',alignItems:'center',paddingHorizontal:20,borderBottomWidth:1,borderBottomColor:'#E6E8E2',backgroundColor:'#F4F5F2'},
   brandMark:{width:30,height:30,borderRadius:10,backgroundColor:'#18251F',alignItems:'center',justifyContent:'center'},
   brandA:{color:'#D5F36A',fontSize:18,fontWeight:'900'},
   brandName:{marginLeft:9,fontSize:17,fontWeight:'900',letterSpacing:1.5,color:'#18251F'},
@@ -177,6 +180,8 @@ const styles = StyleSheet.create({
   statusText:{fontSize:9,fontWeight:'800',letterSpacing:1,color:'#5C6656'},
   main:{flex:1},
   scrollContent:{padding:20,paddingBottom:30},
+  compactContent:{paddingHorizontal:15,paddingTop:16},
+  wideContent:{width:'100%',maxWidth:1080,alignSelf:'center',paddingHorizontal:32},
   greetingRow:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:20},
   eyebrow:{fontSize:9,fontWeight:'800',letterSpacing:1.8,color:'#81877E',marginBottom:7},
   heading:{fontSize:29,fontWeight:'800',letterSpacing:-0.8,color:'#18251F'},
@@ -197,6 +202,8 @@ const styles = StyleSheet.create({
   sectionTitle:{fontSize:17,fontWeight:'800',color:'#1C2A23'},
   mutedSmall:{fontSize:10,color:'#8A9087'},
   indexGrid:{flexDirection:'row',gap:9,marginBottom:20},
+  compactIndexGrid:{flexWrap:'wrap'},
+  compactIndexCard:{width:'47%',flexGrow:1,flexBasis:'46%'},
   indexCard:{flex:1,backgroundColor:'#FFFFFF',borderRadius:15,padding:12,borderWidth:1,borderColor:'#EAEBE6'},
   indexValue:{fontSize:15,fontWeight:'800',color:'#1C2A23',marginTop:9,marginBottom:3},
   change:{fontSize:10,fontWeight:'800'},
