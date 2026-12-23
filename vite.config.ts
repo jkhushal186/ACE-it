@@ -25,6 +25,15 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          // Preserve the original ACE background artwork used by DashboardView.
+          // The source image is stored at the repository root, while the app
+          // references its public URL under /assets/aistudio/.
+          const aceArtwork = path.resolve(__dirname, 'image_d58afaf8.png');
+          const aceArtworkOutput = path.resolve(distDir, 'assets/aistudio/image_d58afaf8.png');
+          if (fs.existsSync(distDir) && fs.existsSync(aceArtwork)) {
+            fs.mkdirSync(path.dirname(aceArtworkOutput), {recursive: true});
+            fs.copyFileSync(aceArtwork, aceArtworkOutput);
+          }
         },
       },
     ],
