@@ -65,11 +65,11 @@ export const AssetSelectView: React.FC<AssetSelectViewProps> = ({ selectedAsset,
         </span>
       </header>
 
-      <section className="mt-7 shrink-0">
+      <section className="mt-5 shrink-0">
         <div className="mb-2 inline-flex items-center gap-1.5 text-[8px] font-extrabold tracking-[0.22em] text-[#E99AA8]">
           <Sparkles className="h-3 w-3" /> ONE PLATFORM. MANY POSSIBILITIES.
         </div>
-        <h1 className="max-w-[310px] text-[30px] font-black leading-[0.98] tracking-[-0.065em] text-white">
+        <h1 className="max-w-[310px] text-[26px] font-black leading-[0.98] tracking-[-0.065em] text-white">
           Where do you
           <span className="block bg-gradient-to-r from-[#F3C4CC] via-white to-[#B8C8FF] bg-clip-text text-transparent">want to invest?</span>
         </h1>
@@ -78,7 +78,7 @@ export const AssetSelectView: React.FC<AssetSelectViewProps> = ({ selectedAsset,
         </p>
       </section>
 
-      <section className="mt-5 flex min-h-0 flex-1 flex-col gap-2.5">
+      <section className="mt-4 flex min-h-0 flex-1 flex-col gap-2">
         {ASSET_ITEMS.map((item) => {
           const Icon = item.icon;
           const tone = TONE_STYLES[item.tone];
@@ -88,23 +88,23 @@ export const AssetSelectView: React.FC<AssetSelectViewProps> = ({ selectedAsset,
               key={item.label}
               type="button"
               onClick={() => onSelectAsset(item.label)}
-              className={`group relative flex min-h-[105px] flex-1 items-center overflow-hidden rounded-[21px] border px-3.5 py-3 text-left backdrop-blur-2xl transition-all duration-300 active:scale-[0.985] ${isSelected ? 'border-white/45 bg-white/[0.15] shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_12px_32px_rgba(0,0,0,0.22)]' : 'border-white/[0.14] bg-[#171820]/75 shadow-[0_8px_24px_rgba(0,0,0,0.18)] hover:border-white/30 hover:bg-white/[0.11]'}`}
+              className={`group relative flex h-[76px] shrink-0 items-center overflow-hidden rounded-[17px] border px-3 py-2 text-left backdrop-blur-2xl transition-all duration-300 active:scale-[0.985] ${isSelected ? 'border-white/45 bg-white/[0.15] shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_12px_32px_rgba(0,0,0,0.22)]' : 'border-white/[0.14] bg-[#171820]/75 shadow-[0_8px_24px_rgba(0,0,0,0.18)] hover:border-white/30 hover:bg-white/[0.11]'}`}
               aria-label={`Enter ${item.label} market`}
             >
               <span className={`pointer-events-none absolute inset-0 bg-gradient-to-r ${tone.glow} opacity-80`} />
               <span className={`pointer-events-none absolute -right-8 -top-12 h-36 w-36 rounded-full bg-gradient-to-br ${tone.glow} blur-2xl transition-transform duration-500 group-hover:scale-125`} />
-              <span className="relative z-10 mr-3 flex h-12 w-12 shrink-0 items-center justify-center rounded-[16px] border border-white/10 bg-white/[0.06] shadow-inner">
-                <Icon className={`h-[23px] w-[23px] ${tone.tag}`} strokeWidth={1.8} />
+              <span className="relative z-10 mr-2.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] border border-white/10 bg-white/[0.06] shadow-inner">
+                <Icon className={`h-[20px] w-[20px] ${tone.tag}`} strokeWidth={1.8} />
               </span>
               <span className="relative z-10 min-w-0 flex-1">
                 <span className={`block text-[7px] font-extrabold tracking-[0.18em] ${tone.tag}`}>{item.eyebrow}</span>
-                <span className="mt-1 block text-[15px] font-extrabold leading-tight tracking-[-0.035em] text-white">{item.label}</span>
-                <span className="mt-0.5 block truncate text-[9px] font-medium text-white/55">{item.description}</span>
-                <span className="mt-1.5 block text-[9px] font-bold tracking-[-0.01em] text-white/80">{item.title}</span>
+                <span className="mt-1 block text-[14px] font-extrabold leading-tight tracking-[-0.035em] text-white">{item.label}</span>
+                <span className="mt-0.5 block truncate text-[8px] font-medium text-white/55">{item.description}</span>
+                <span className="hidden tracking-[-0.01em] text-white/80">{item.title}</span>
               </span>
               <span className="relative z-10 ml-1 flex shrink-0 flex-col items-end justify-center gap-2">
                 <span className="font-mono text-[8px] font-bold tracking-[0.14em] text-white/25">{item.metric}</span>
-                <span className={`flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/[0.07] transition-all duration-300 group-hover:translate-x-0.5 group-hover:border-white/35 ${isSelected ? 'bg-white text-[#111216]' : 'text-white'}`}>
+                <span className={`flex h-6 w-6 items-center justify-center rounded-full border border-white/15 bg-white/[0.07] transition-all duration-300 group-hover:translate-x-0.5 group-hover:border-white/35 ${isSelected ? 'bg-white text-[#111216]' : 'text-white'}`}>
                   <ChevronRight className="h-4 w-4" />
                 </span>
               </span>
@@ -115,7 +115,7 @@ export const AssetSelectView: React.FC<AssetSelectViewProps> = ({ selectedAsset,
         })}
       </section>
 
-      <footer className="mt-4 flex shrink-0 items-center justify-between border-t border-white/10 pt-3">
+      <footer className="mt-3 flex shrink-0 items-center justify-between border-t border-white/10 pt-3">
         <div className="flex items-center gap-1.5 text-[8px] font-medium text-white/40">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
           Select a market to continue
