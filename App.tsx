@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { AssetSelectView } from './components/AssetSelectView';
+import { MarketCategoryView } from './components/MarketCategoryView';
 import { DashboardView } from './components/DashboardView';
 import { Drawers } from './components/Drawers';
 import { SplashView } from './components/SplashView';
@@ -73,6 +74,7 @@ export default function App() {
   const [activeAsset, setActiveAsset] = useState<AssetClass>(
     saved.activeAsset ?? 'Stocks',
   );
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [fanOpen, setFanOpen] = useState(false);
   const [onboardingMode, setOnboardingMode] = useState(false);
 
@@ -622,7 +624,20 @@ export default function App() {
               selectedAsset={activeAsset}
               onSelectAsset={(asset) => {
                 setActiveAsset(asset);
+                setActiveCategory(null);
                 setFanOpen(false);
+                setScreen('categories');
+              }}
+            />
+          )}
+
+          {screen === 'categories' && (
+            <MarketCategoryView
+              activeAsset={activeAsset}
+              instruments={instruments}
+              onBack={() => setScreen('assets')}
+              onSelectCategory={(category) => {
+                setActiveCategory(category);
                 setScreen('dashboard');
               }}
             />
@@ -631,6 +646,8 @@ export default function App() {
           {screen === 'dashboard' && (
             <DashboardView
               activeAsset={activeAsset}
+              activeCategory={activeCategory}
+              onChangeCategory={() => setScreen('categories')}
               indices={indices}
               instruments={instruments}
               recentlyViewed={recentlyViewedInstruments}
