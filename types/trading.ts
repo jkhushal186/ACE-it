@@ -1,4 +1,4 @@
-export type AppScreen = 'splash' | 'assets' | 'dashboard';
+export type AppScreen = 'splash' | 'assets' | 'categories' | 'dashboard';
 
 export type AssetClass = 'Crypto' | 'Stocks' | 'MF/ETF' | 'US Stocks';
 
