@@ -164,7 +164,7 @@ export default function App() {
     <View style={styles.bottomNav}>{(['Home','Watchlist','Portfolio','Orders','Profile'] as Tab[]).map(label =>
       <NavItem key={label} label={label} active={tab === label} onPress={() => setTab(label)} />
     )}</View>
-  </SafeAreaView>;
+  </SafeAreaView></SafeAreaProvider>;
 }
 
 const styles = StyleSheet.create({
