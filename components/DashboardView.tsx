@@ -160,8 +160,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     if (activeAsset === 'MF/ETF') {
       if (/GOLD/i.test(item.symbol + ' ' + item.name)) return 'Gold';
       if (/SILVER/i.test(item.symbol + ' ' + item.name)) return 'Silver';
-      if (/DEBT|BOND|GILT/i.test(item.symbol + ' ' + item.name)) return 'Debt';
-      return 'Equity';
+      if (/METAL/i.test(item.symbol + ' ' + item.name)) return 'Metals';
+      return 'Stocks';
     }
     if (activeAsset === 'US Stocks') {
       if (['TSLA'].includes(item.symbol)) return 'EV & Auto';
