@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   ArrowLeft, Bitcoin, Blocks, ChartNoAxesCombined, Coins, Gem,
-  Layers3, Landmark, Network, ShieldCheck, Sparkles,
+  Layers3, Landmark, Network, Pickaxe, ShieldCheck, Sparkles,
 } from 'lucide-react';
 import type { AssetClass, Instrument } from '../types/trading';
 
@@ -21,10 +21,10 @@ const CRYPTO_CATEGORIES: Category[] = [
   { name: 'Other Networks', subtitle: 'More blockchain ecosystems', icon: Layers3, tone: 'slate' },
 ];
 const FUND_CATEGORIES: Category[] = [
-  { name: 'Equity', subtitle: 'Index & equity ETFs', icon: ChartNoAxesCombined, tone: 'blue' },
+  { name: 'Stocks', subtitle: 'Equity index & stock ETFs', icon: ChartNoAxesCombined, tone: 'blue' },
+  { name: 'Metals', subtitle: 'Diversified metal funds & ETFs', icon: Pickaxe, tone: 'violet' },
   { name: 'Gold', subtitle: 'Gold-backed funds & ETFs', icon: Gem, tone: 'amber' },
   { name: 'Silver', subtitle: 'Silver-backed funds & ETFs', icon: Coins, tone: 'slate' },
-  { name: 'Debt', subtitle: 'Bonds, gilt & debt funds', icon: Landmark, tone: 'violet' },
 ];
 const US_CATEGORIES: Category[] = [
   { name: 'Technology', subtitle: 'Semiconductors, software & platforms', icon: Blocks, tone: 'blue' },
@@ -50,8 +50,8 @@ function categoryOf(asset: AssetClass, item: Instrument): string {
     const label = item.symbol + ' ' + item.name;
     if (/GOLD/i.test(label)) return 'Gold';
     if (/SILVER/i.test(label)) return 'Silver';
-    if (/DEBT|BOND|GILT/i.test(label)) return 'Debt';
-    return 'Equity';
+    if (/METAL/i.test(label)) return 'Metals';
+    return 'Stocks';
   }
   if (asset === 'US Stocks') return item.symbol === 'TSLA' ? 'EV & Auto' : 'Technology';
   return item.sector || 'Other';
