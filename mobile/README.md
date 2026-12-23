@@ -1,6 +1,6 @@
 # ACE IT — Native mobile app
 
-This folder contains the Android and iOS React Native application. It is not a website or a web wrapper.
+This folder contains the Android and iOS React Native application. The product remains a native Android/iOS app. An optional browser preview target is provided only so the UI can be reviewed in a desktop browser; it does not replace the native app.
 
 ## Run locally
 
