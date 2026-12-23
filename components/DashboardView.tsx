@@ -169,7 +169,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     }
     return item.sector || 'Other';
   };
-  const marketItems = (activeAsset === 'Stocks' ? indices : assetItems)
+  const marketItems = (activeAsset === 'Stocks' && !activeCategory ? indices : assetItems)
     .filter((item) => !activeCategory || categoryForInstrument(item) === activeCategory);
   const marketHeading = activeAsset === 'Stocks'
     ? 'Indian market'
