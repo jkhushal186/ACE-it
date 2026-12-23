@@ -1,20 +1,11 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# ACE IT — Android & iOS
 
-# Run and deploy your AI Studio app
+ACE IT is being developed as a native React Native application for Android and iOS. The mobile application lives in [`mobile/`](./mobile). This project is not intended to ship a website or a web wrapper.
 
-This contains everything you need to run your app locally.
+## Mobile app
 
-View your app in AI Studio: https://ai.studio/apps/8494efb4-3e7c-4a7d-820b-418dea0e4df5
+See [`mobile/README.md`](./mobile/README.md) for setup, environment configuration, and native build instructions.
 
-## Run Locally
+## Current status
 
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+The first native app shell is in place with Home, Watchlist, Portfolio, Orders, and Profile navigation. The quote client expects a separately hosted HTTPS market-data API. Trading is paper/demo only until a regulated broker integration, KYC, secure authentication, order validation, audit logging, and compliance review are completed.
