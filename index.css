@@ -494,3 +494,5 @@ body,
 .crypto-dashboard [class*="text-[#6B7280]"], .crypto-dashboard [class*="text-[#686A68]"], .crypto-dashboard [class*="text-[#777980]"], .crypto-dashboard [class*="text-[#85868B]"] { color: #94A3B8 !important; }
 .crypto-dashboard [class*="border-white"] { border-color: rgba(148, 163, 184, 0.18) !important; }
 .crypto-dashboard input { color: #F8FAFC; background: #111827; }
+
+.crypto-crest { filter: brightness(0) invert(1); }
