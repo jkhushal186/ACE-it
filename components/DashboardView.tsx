@@ -12,7 +12,6 @@ import { RocketPanel } from './RocketPanel';
 import {
   CallPutIcon,
   CommoditiesFanIcon,
-  IndexBadge,
   IpoIcon,
   PortfolioFanIcon,
   ScreenerFanIcon,
@@ -22,6 +21,7 @@ import {
 interface DashboardViewProps {
   activeAsset: AssetClass;
   indices: Instrument[];
+  instruments: Instrument[];
   recentlyViewed: Instrument[];
   topSectors: SectorInfo[];
   underperformingSectors: SectorInfo[];
@@ -112,7 +112,9 @@ const FAN_ITEMS: {
  * hamburger menu icon left of the search bar, and symmetrical animated 5-petal fan.
  */
 export const DashboardView: React.FC<DashboardViewProps> = ({
+  activeAsset,
   indices,
+  instruments,
   recentlyViewed,
   topSectors,
   underperformingSectors,
@@ -141,6 +143,23 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   }, [fanOpen]);
 
   const activeFanItem = FAN_ITEMS.find((item) => item.id === selectedFanId) ?? null;
+  const marketItems = activeAsset === 'Stocks'
+    ? indices
+    : instruments.filter((item) => item.assetClass === activeAsset);
+  const marketHeading = activeAsset === 'Stocks'
+    ? 'Indian market'
+    : activeAsset === 'Crypto'
+    ? 'Crypto market'
+    : activeAsset === 'MF/ETF'
+    ? 'Funds & ETFs'
+    : 'US market';
+  const marketDescriptor = activeAsset === 'Stocks'
+    ? 'INDICES · NSE / BSE'
+    : activeAsset === 'Crypto'
+    ? 'DIGITAL ASSETS'
+    : activeAsset === 'MF/ETF'
+    ? 'EXCHANGE TRADED FUNDS'
+    : 'US EQUITIES';
 
   return (
     <div className="relative w-full h-full bg-[#EDEFD9] flex flex-col justify-between overflow-hidden animate-screen-enter">
@@ -221,31 +240,65 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </header>
 
-        {/* Horizontal Indices Story Ring Carousel — Green outline if UP, Red outline if DOWN */}
-        <div className="w-full overflow-x-auto no-scrollbar pt-1 pb-0.5">
-          <div className="flex items-center gap-2.5 px-3 w-max">
-            {indices.map((idx) => {
-              const isUp = idx.change >= 0;
-              return (
-                <button
-                  key={idx.id}
-                  type="button"
-                  onClick={() => onOpenInstrument(idx.id)}
-                  className={`w-[96px] h-[96px] rounded-full p-[4px] shrink-0 cursor-pointer active:scale-95 transition-all duration-300 ${
-                    isUp
-                      ? 'bg-gradient-to-br from-[#22C55E] via-[#16A34A] to-[#15803D] shadow-[0_3px_10px_rgba(22,163,74,0.28)]'
-                      : 'bg-gradient-to-br from-[#F43F5E] via-[#DC2626] to-[#B91C1C] shadow-[0_3px_10px_rgba(220,38,38,0.28)]'
-                  }`}
-                  aria-label={`Open ${idx.shortName} live chart`}
-                >
-                  <div className="w-full h-full rounded-full overflow-hidden bg-white shadow-inner">
-                    <IndexBadge instrument={idx} />
-                  </div>
-                </button>
-              );
-            })}
+        {/* Asset-specific market pulse cards — glass surfaces over the original ACE artwork */}
+        <section className="px-3 pt-1 pb-2">
+          <div className="flex items-end justify-between px-1">
+            <div>
+              <p className="text-[15px] font-extrabold tracking-[-0.04em] text-[#101116] leading-tight">{marketHeading}</p>
+              <p className="mt-0.5 text-[8px] font-bold tracking-[0.16em] text-[#686A68]">{marketDescriptor}</p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/65 px-2.5 py-1 text-[8px] font-extrabold tracking-[0.12em] text-[#41434A] shadow-[0_3px_10px_rgba(13,14,18,0.06)] backdrop-blur-xl">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#16A34A] opacity-50" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#16A34A]" />
+              </span>
+              MARKET PULSE
+            </span>
           </div>
-        </div>
+          <div className="w-full overflow-x-auto no-scrollbar pt-2 pb-1">
+            <div className="flex items-center gap-2.5 px-1 w-max">
+              {marketItems.map((item) => {
+                const isUp = item.changePercent >= 0;
+                const values = item.history.slice(-18).map((point) => point.close);
+                const low = Math.min(...values, item.price);
+                const high = Math.max(...values, item.price);
+                const spread = high - low || 1;
+                const points = values.map((value, index) =>
+                  `${(index / Math.max(1, values.length - 1)) * 100},${34 - ((value - low) / spread) * 27}`,
+                ).join(' ');
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => onOpenInstrument(item.id)}
+                    className="group relative w-[154px] h-[94px] shrink-0 overflow-hidden rounded-[20px] border border-white/80 bg-white/62 px-3 py-2.5 text-left shadow-[0_7px_20px_rgba(13,14,18,0.08),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/78 active:scale-[0.97]"
+                    aria-label={`Open ${item.shortName} chart`}
+                  >
+                    <span className={`pointer-events-none absolute -right-5 -top-7 h-20 w-20 rounded-full blur-2xl ${isUp ? 'bg-emerald-400/20' : 'bg-rose-400/20'}`} />
+                    <div className="relative z-10 flex items-center justify-between gap-2">
+                      <span className="truncate text-[10px] font-extrabold tracking-[-0.02em] text-[#202127]">{item.shortName}</span>
+                      <span className={`rounded-full px-1.5 py-0.5 text-[8px] font-extrabold tabular-nums ${isUp ? 'bg-[#DCFCE7]/90 text-[#166534]' : 'bg-[#FEE2E2]/90 text-[#991B1B]'}`}>
+                        {isUp ? '+' : ''}{item.changePercent.toFixed(2)}%
+                      </span>
+                    </div>
+                    <div className="relative z-10 mt-1 flex items-end justify-between gap-1">
+                      <span className="font-mono text-[14px] font-bold tracking-[-0.06em] text-[#111216] tabular-nums">
+                        {item.currency}{item.price.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
+                      </span>
+                      <svg viewBox="0 0 100 38" className="h-[30px] w-[58px] overflow-visible" aria-hidden="true">
+                        <polyline points={points} fill="none" stroke={isUp ? '#16A34A' : '#DC2626'} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </div>
+                    <div className="relative z-10 mt-0.5 flex items-center justify-between">
+                      <span className="text-[7px] font-bold tracking-[0.12em] text-[#85868B]">{item.symbol}</span>
+                      <span className="text-[7px] font-semibold text-[#777980]">{item.isLive ? 'LIVE' : 'TRACKING'}</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
       </div>
 
       {/* Middle Zone: Events Pill (left) + Neutral White Watchlist Pill (right) + Rotating Rocket */}
