@@ -20,6 +20,8 @@ import {
 
 interface DashboardViewProps {
   activeAsset: AssetClass;
+  activeCategory: string | null;
+  onChangeCategory: () => void;
   indices: Instrument[];
   instruments: Instrument[];
   recentlyViewed: Instrument[];
@@ -113,6 +115,8 @@ const FAN_ITEMS: {
  */
 export const DashboardView: React.FC<DashboardViewProps> = ({
   activeAsset,
+  activeCategory,
+  onChangeCategory,
   indices,
   instruments,
   recentlyViewed,
@@ -143,9 +147,30 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   }, [fanOpen]);
 
   const activeFanItem = FAN_ITEMS.find((item) => item.id === selectedFanId) ?? null;
-  const marketItems = activeAsset === 'Stocks'
-    ? indices
+  const assetItems = activeAsset === 'Stocks'
+    ? instruments.filter((item) => item.assetClass === 'Stocks')
     : instruments.filter((item) => item.assetClass === activeAsset);
+  const categoryForInstrument = (item: Instrument): string => {
+    if (activeAsset === 'Crypto') {
+      if (item.symbol.startsWith('BTC')) return 'Bitcoin Network';
+      if (item.symbol.startsWith('ETH')) return 'Ethereum Chain';
+      if (item.symbol.startsWith('SOL')) return 'Solana Chain';
+      return 'Other Networks';
+    }
+    if (activeAsset === 'MF/ETF') {
+      if (/GOLD/i.test(item.symbol + ' ' + item.name)) return 'Gold';
+      if (/SILVER/i.test(item.symbol + ' ' + item.name)) return 'Silver';
+      if (/DEBT|BOND|GILT/i.test(item.symbol + ' ' + item.name)) return 'Debt';
+      return 'Equity';
+    }
+    if (activeAsset === 'US Stocks') {
+      if (['TSLA'].includes(item.symbol)) return 'EV & Auto';
+      return 'Technology';
+    }
+    return item.sector || 'Other';
+  };
+  const marketItems = (activeAsset === 'Stocks' ? indices : assetItems)
+    .filter((item) => !activeCategory || categoryForInstrument(item) === activeCategory);
   const marketHeading = activeAsset === 'Stocks'
     ? 'Indian market'
     : activeAsset === 'Crypto'
@@ -190,7 +215,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             type="button"
             onClick={onGoToAssets}
             className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center min-h-[40px] min-w-[40px] cursor-pointer active:scale-95 transition-transform"
-            aria-label="Ace it home emblem"
+            aria-label="Change market category"
           >
             <AceCrest
               className="w-[36px] h-[46px]"
