@@ -1,3 +1,4 @@
+import RealEstateDesk from './components/RealEstateDesk';
 import React, { useMemo, useState } from 'react';
 import { Alert, Modal, Pressable, SafeAreaView, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from 'react-native';
 
@@ -138,7 +139,7 @@ export default function App() {
           <Pressable key={t} onPress={() => { setTab(t); setQuery(''); }}><Text style={[s.tab, t === tab && s.tabOn, dark && { color: t === tab ? '#D8ED8B' : '#8591A0' }]}>{t}</Text></Pressable>
         )}</View>
 
-        {tab === 'Portfolio' ? (
+        {asset === 'Real Estate' ? <RealEstateDesk query={query} /> : tab === 'Portfolio' ? (
           <View>
             <View style={s.summaryCard}><SectionLabel>SIMULATED HOLDINGS</SectionLabel><Text style={s.summaryValue}>{positions.length} positions</Text><Text style={s.assetSub}>Paper positions only · No broker account connected</Text></View>
             {positions.length === 0 ? <Text style={s.empty}>No paper holdings yet. Open an instrument and place a simulated BUY order.</Text> : positions.map(p =>
