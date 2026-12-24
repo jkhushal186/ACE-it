@@ -24,3 +24,12 @@ Changes to native dependencies, permissions, app identifiers, Expo SDK/native co
 ## Current status
 
 The update channels and runtime policy are configured in this branch. The EAS project UUID, Expo account sign-in, and first native build are still required before this becomes a working phone installation. The native app now includes the splash and asset selector, a multi-asset market desk with an expanded 100+ instrument reference universe, search and watchlist, paper portfolio and order history, an instrument detail sheet with timeframe controls and configurable MARKET/LIMIT/SL paper tickets, and a dedicated real-estate browser with filters, sorting, saved listings and detail view. The chart in the native detail sheet is explicitly illustrative; live quotes, exchange depth and broker execution are not connected. This remains a staged native port, not yet a complete one-to-one port of every dashboard widget, drawer, news/event/IPO flow, options/futures tools, and original asset. The latest ZIP remains the source of truth for remaining work.
+
+
+## Latest native-port increment
+
+- Added a native Commodities asset selector with the four commodity instruments present in the supplied ZIP (Gold, Crude Oil, Silver and Natural Gas).
+- Added a compact, horizontally scrollable market snapshot to the native market desk for Indian indices and US indices. The values are clearly labelled as ZIP reference/illustrative values, not live quotes.
+- Fixed a duplicate comma in the native market seed array that would have caused a TypeScript parse failure.
+- The native market universe currently includes the original starter instruments plus the expanded native rows; it is still a partial port of the ZIP's 202-instrument universe.
+- This increment has been committed, but no Android APK build or device test has been run yet.
