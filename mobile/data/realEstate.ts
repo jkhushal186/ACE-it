@@ -1,0 +1,21 @@
+export type NativeProperty = {
+  id: string; name: string; category: string; location: string; city: string;
+  priceLabel: string; yieldPercent: number; expectedRoi: number; minInvest: string;
+  status: string; developer: string; reraOrTicker: string;
+};
+
+export const REAL_ESTATE_LISTINGS: NativeProperty[] = [
+  { id:'re-embassy', name:'Embassy Office Parks REIT', category:'REITs', location:'Manyata Tech Park, Hebbal', city:'Bengaluru', priceLabel:'₹384.60 / unit', yieldPercent:6.2, expectedRoi:12.8, minInvest:'₹385', status:'Listed', developer:'Embassy Group & Blackstone', reraOrTicker:'NSE: EMBASSY' },
+  { id:'re-nexus', name:'Nexus Select Trust REIT', category:'REITs', location:'Select Citywalk, Saket', city:'New Delhi', priceLabel:'₹142.80 / unit', yieldPercent:6.0, expectedRoi:13.4, minInvest:'₹143', status:'Listed', developer:'Blackstone India Retail', reraOrTicker:'NSE: NXST' },
+  { id:'re-mindspace', name:'Mindspace Business Parks REIT', category:'REITs', location:'HITEC City, Madhapur', city:'Hyderabad', priceLabel:'₹368.25 / unit', yieldPercent:5.9, expectedRoi:11.9, minInvest:'₹368', status:'Listed', developer:'K Raheja Corp', reraOrTicker:'NSE: MINDSPACE' },
+  { id:'re-brookfield', name:'Brookfield India Real Estate', category:'REITs', location:'Candor TechSpace, Sector 48', city:'Gurugram', priceLabel:'₹291.40 / unit', yieldPercent:6.6, expectedRoi:12.2, minInvest:'₹291', status:'Listed', developer:'Brookfield Asset Mgmt', reraOrTicker:'NSE: BIRET' },
+  { id:'re-bkc-tower', name:'One BKC Grade-A Floorplate', category:'Commercial', location:'Bandra Kurla Complex', city:'Mumbai', priceLabel:'₹62,500 / sq.ft', yieldPercent:7.4, expectedRoi:14.1, minInvest:'₹25 Lakh', status:'Open', developer:'Radius / Institutional Pool', reraOrTicker:'MahaRERA Verified' },
+  { id:'re-cyberhub', name:'DLF Cyber City Wing C Suite', category:'Commercial', location:'Cyber Hub, DLF Phase 2', city:'Gurugram', priceLabel:'₹28,900 / sq.ft', yieldPercent:8.1, expectedRoi:15.0, minInvest:'₹15 Lakh', status:'Ready', developer:'DLF Cyber City Dev', reraOrTicker:'HRERA-GGM-2025' },
+  { id:'re-prestige-sky', name:'Prestige Raintree Park', category:'Residential', location:'Whitefield Main Road', city:'Bengaluru', priceLabel:'₹14,200 / sq.ft', yieldPercent:3.9, expectedRoi:13.6, minInvest:'₹3.10 Cr', status:'Open', developer:'Prestige Estates Projects', reraOrTicker:'PRM/KA/RERA/1251' },
+  { id:'re-lodha-worli', name:'Lodha Park Sky Residence', category:'Residential', location:'Lower Parel, Worli', city:'Mumbai', priceLabel:'₹48,500 / sq.ft', yieldPercent:3.4, expectedRoi:11.8, minInvest:'₹7.95 Cr', status:'Ready', developer:'Macrotech Developers (Lodha)', reraOrTicker:'P51900001339' },
+  { id:'re-godrej-noida', name:'Godrej Tropical Isle', category:'Residential', location:'Sector 146, Expressway', city:'Noida', priceLabel:'₹15,800 / sq.ft', yieldPercent:4.2, expectedRoi:15.8, minInvest:'₹2.92 Cr', status:'Pre-Launch', developer:'Godrej Properties', reraOrTicker:'UPRERAPRJ303390' },
+  { id:'re-pune-warehouse', name:'Chakan Grade-A Logistics Park', category:'Fractional', location:'MIDC Phase II, Chakan', city:'Pune', priceLabel:'₹10,00,000 / ticket', yieldPercent:8.8, expectedRoi:16.4, minInvest:'₹10 Lakh', status:'Open', developer:'IndoSpace Co-Invest Pool', reraOrTicker:'SM-REIT Eligible' },
+  { id:'re-goa-villa', name:'Assagao Holiday Villa Share', category:'Fractional', location:'Assagao, North Goa', city:'Goa', priceLabel:'₹5,00,000 / fraction', yieldPercent:7.9, expectedRoi:17.2, minInvest:'₹5 Lakh', status:'Open', developer:'StayVista Fractional Desk', reraOrTicker:'SPV Registered' },
+  { id:'re-alibaug-plot', name:'Alibaug Coastal Estate Plots', category:'Plots', location:'Kihim Beach Road, Alibaug', city:'Alibaug', priceLabel:'₹4,800 / sq.ft', yieldPercent:0, expectedRoi:18.5, minInvest:'₹1.44 Cr', status:'Open', developer:'Abhinandan Lodha Ventures', reraOrTicker:'P52000049112' },
+  { id:'re-devanahalli-plot', name:'North Bengaluru Airport Plots', category:'Plots', location:'Devanahalli Aerospace SEZ', city:'Bengaluru', priceLabel:'₹6,250 / sq.ft', yieldPercent:0, expectedRoi:16.9, minInvest:'₹1.50 Cr', status:'Ready', developer:'Brigade Oasis Estates', reraOrTicker:'PRM/KA/RERA/1250' },
+];
