@@ -1,5 +1,5 @@
 type Asset = 'Stocks' | 'MF/ETF' | 'Crypto' | 'US Stocks';
-type Row = [string,string,string,number,number,string];
+type Row = [string,string,string,number,number,Asset];
 const rows: Row[] = [
 ['stk-tcs','TCS','Tata Consultancy Services',4218.25,1.37,'Stocks'],
 ['stk-tatamotors','TATAMOTORS','Tata Motors Limited',948.15,2.79,'Stocks'],
