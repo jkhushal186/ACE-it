@@ -6,7 +6,7 @@ import { Alert, Modal, Pressable, SafeAreaView, ScrollView, StatusBar, StyleShee
 type Asset = 'Stocks' | 'MF/ETF' | 'Crypto' | 'US Stocks' | 'Real Estate';
 type Tab = 'Market' | 'Watchlist' | 'Portfolio' | 'Orders';
 type Item = { id: string; symbol: string; name: string; price: number; change: number; currency: string; asset: Asset; exchange: string };
-type Order = { id: string; side: 'BUY' | 'SELL'; qty: number; item: Item; total: number; time: string };
+type Order = { id: string; side: 'BUY' | 'SELL'; qty: number; item: Item; total: number; time: string; orderType?: string; product?: string; sl?: number; target?: number };
 
 const assets: { id: Asset; label: string; sub: string; icon: string; color: string; bg: string }[] = [
   { id: 'Stocks', label: 'Stocks', sub: 'NSE · BSE · Equity & F&O', icon: '↗', color: '#15803D', bg: '#EAF4E8' },
