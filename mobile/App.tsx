@@ -131,7 +131,7 @@ export default function App() {
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 9, paddingVertical: 4 }}>
               {(asset === 'US Stocks'
                 ? [{ n: 'S&P 500', v: '5,984.20', c: '+0.38%' }, { n: 'NASDAQ', v: '19,842.60', c: '+0.56%' }, { n: 'DOW 30', v: '42,912.40', c: '-0.16%' }]
-                : [{ n: 'NIFTY 50', v: '24,986.40', c: '+0.30%' }, { n: 'SENSEX', v: '82,391.72', c: '-0.06%' }, { n: 'BANK NIFTY', v: '51,842.60', c: '+0.42%' }]
+                : [{ n: 'NIFTY 50', v: '24,986.40', c: '+0.30%' }, { n: 'SENSEX', v: '82,391.72', c: '-0.06%' }, { n: 'BANK NIFTY', v: '53,418.85', c: '+0.55%' }]
               ).map(idx => <View key={idx.n} style={{ width: 138, padding: 12, borderRadius: 13, backgroundColor: dark ? '#151C27' : '#F8F9F1', borderWidth: 1, borderColor: dark ? '#26303C' : '#DDE2D3' }}>
                 <Text style={{ fontSize: 9, fontWeight: '800', color: dark ? '#9BA8B8' : '#78816D' }}>{idx.n}</Text>
                 <Text style={{ fontSize: 15, fontWeight: '900', color: dark ? '#F4F6F8' : '#18221A', marginTop: 6 }}>{idx.v}</Text>
