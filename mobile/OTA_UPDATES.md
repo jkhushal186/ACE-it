@@ -6,16 +6,14 @@ This native Expo app is configured to use EAS Update. Once the first APK/IPA is 
 
 1. Sign in to an Expo account: `npx eas-cli login`.
 2. Create/link the EAS project from this folder: `npx eas-cli init`.
-3. Copy the EAS project UUID from the generated Expo config / dashboard and set it as `EXPO_PROJECT_ID` in the build environment.
+3. Add these GitHub Actions repository secrets: `EXPO_TOKEN` (an Expo access token) and `EXPO_PROJECT_ID` (the EAS project UUID). Set the same `EXPO_PROJECT_ID` in the environment used for EAS builds.
 4. Install dependencies with `npm install` and run `npx expo install --fix` if Expo reports a package-version mismatch.
 5. Build the first installable Android APK: `npx eas-cli build --platform android --profile preview`. For store releases use the production profile. iOS distribution requires Apple signing credentials.
 6. Install that first build on the phone. Existing users can then receive compatible OTA updates.
 
 ## Publishing code changes
 
-From the `mobile` directory:
-- Preview: `npm run update:preview -- --message "Describe change"`
-- Production: `npm run update:production -- --message "Describe change"`
+After the first compatible APK/IPA is installed, every push to `native-mobile-ota` that changes `mobile/**` automatically runs the GitHub Action and publishes to the `production` channel. You can also publish manually from `mobile`: `npm run update:production -- --message "Describe change"`.
 
 Production builds listen to the `production` channel; preview builds listen to `preview`. Updates are checked on app launch and applied on a subsequent launch.
 
