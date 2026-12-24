@@ -1,3 +1,4 @@
+import NativeTradeSheet from './components/NativeTradeSheet';
 import RealEstateDesk from './components/RealEstateDesk';
 import React, { useMemo, useState } from 'react';
 import { Alert, Modal, Pressable, SafeAreaView, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -68,24 +69,14 @@ export default function App() {
     return [...map.values()].filter(p => p.qty > 0);
   }, [orders]);
 
-  const placePaperOrder = (side: 'BUY' | 'SELL') => {
+  const placePaperOrder = (side: 'BUY' | 'SELL', amount: number, price: number, orderType: string, product: string, sl?: number, target?: number) => {
     if (!selected) return;
-    const amount = Number(qty);
-    if (!Number.isFinite(amount) || amount <= 0) {
-      Alert.alert('Check quantity', 'Enter a quantity greater than zero.');
-      return;
-    }
-    if (side === 'SELL') {
-      const held = positions.find(p => p.item.id === selected.id)?.qty || 0;
-      if (amount > held) {
-        Alert.alert('Insufficient paper quantity', 'Your simulated position does not contain enough units to sell.');
-        return;
-      }
-    }
-    setOrders(old => [{ id: String(Date.now()), side, qty: amount, item: selected, total: amount * selected.price, time: nowLabel() }, ...old]);
-    Alert.alert('Paper order recorded', side + ' ' + amount + ' ' + selected.symbol + ' · simulated only');
+    const held = positions.find(p => p.item.id === selected.id)?.qty || 0;
+    if (side === 'SELL' && amount > held) { Alert.alert('Insufficient paper quantity', 'You only have ' + held + ' simulated units.'); return; }
+    const orderItem = { ...selected, price };
+    setOrders(old => [{ id: String(Date.now()), side, qty: amount, item: orderItem, total: amount * price, time: nowLabel(), orderType, product, sl, target }, ...old]);
+    Alert.alert('Paper order recorded', side + ' ' + amount + ' ' + selected.symbol + ' · ' + orderType + ' · ' + product + ' · simulated only');
     setSelected(null);
-    setQty('1');
   };
 
   const changeAsset = (next: Asset) => { setAsset(next); setTab('Market'); setQuery(''); setScreen('desk'); };
@@ -169,20 +160,10 @@ export default function App() {
       <View style={s.bottom}>{(['Market', 'Watchlist', 'Portfolio', 'Orders'] as Tab[]).map(t =>
         <Pressable key={t} onPress={() => setTab(t)}><Text style={[s.tab, t === tab && s.tabOn]}>{t}</Text></Pressable>
       )}</View>
-      <Modal visible={!!selected} transparent animationType="slide" onRequestClose={() => setSelected(null)}>
-        <View style={s.modal}><Pressable style={s.scrim} onPress={() => setSelected(null)} />
-          <View style={s.sheet}><View style={s.handle} /><Text style={s.symbol}>{selected?.symbol}</Text><Text style={s.assetSub}>{selected?.name} · {selected?.exchange}</Text>
-            <Text style={s.sheetPrice}>{selected && fmt(selected.price, selected.currency)}</Text>
-            <SectionLabel>QUANTITY</SectionLabel><TextInput keyboardType="number-pad" value={qty} onChangeText={setQty} style={s.qty} />
-            <Text style={s.assetSub}>Reference value only. Paper trading simulation — no real order is sent.</Text>
-            <View style={{ flexDirection: 'row', gap: 10, marginTop: 18 }}>
-              <Pressable style={[s.orderBtn, { backgroundColor: '#16845B' }]} onPress={() => placePaperOrder('BUY')}><Text style={s.orderBtnText}>BUY</Text></Pressable>
-              <Pressable style={[s.orderBtn, { backgroundColor: '#C84B4B' }]} onPress={() => placePaperOrder('SELL')}><Text style={s.orderBtnText}>SELL</Text></Pressable>
-            </View>
-            <Pressable onPress={() => setSelected(null)} style={{ padding: 14, alignItems: 'center' }}><Text style={{ color: '#7C8677' }}>Close</Text></Pressable>
-          </View>
-        </View>
-      </Modal>
+      <NativeTradeSheet item={selected} onClose={() => setSelected(null)} onExecute={placePaperOrder}
+        watched={!!selected && watch.includes(selected.id)}
+        onToggleWatch={() => selected && setWatch(old => old.includes(selected.id) ? old.filter(x => x !== selected.id) : [...old, selected.id])}
+        heldQty={selected ? positions.find(p => p.item.id === selected.id)?.qty || 0 : 0} />
     </SafeAreaView>
   );
 }
