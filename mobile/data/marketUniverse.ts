@@ -98,7 +98,10 @@ const rows: Row[] = [
 ['us-dis','DIS','Walt Disney Company',112.4,.99,'US Stocks'],
 ];
 const exchange = (asset:Asset) => asset==='Stocks'||asset==='MF/ETF'?'NSE':asset==='Crypto'?'CRYPTO':asset==='Commodities'?'MCX':'NASDAQ';
-const currency = (asset:Asset) => asset==='Stocks'||asset==='MF/ETF'||asset==='Commodities'?'₹':';
+const currency = (asset:Asset) => asset==='Stocks'||asset==='MF/ETF'||asset==='Commodities'?'₹':'
+export const EXTRA_MARKET_DATA = rows.map(([id,symbol,name,price,change,asset])=>({id,symbol,name,price,change,currency:currency(asset),asset,exchange:exchange(asset)}));
+
+;
 export const EXTRA_MARKET_DATA = rows.map(([id,symbol,name,price,change,asset])=>({id,symbol,name,price,change,currency:currency(asset),asset,exchange:exchange(asset)}));
 ;
 export const EXTRA_MARKET_DATA = rows.map(([id,symbol,name,price,change,asset])=>({id,symbol,name,price,change,currency:currency(asset),asset,exchange:exchange(asset)}));
