@@ -23,4 +23,4 @@ Changes to native dependencies, permissions, app identifiers, Expo SDK/native co
 
 ## Current status
 
-The update channels and runtime policy are configured in this branch. The EAS project UUID, Expo account sign-in, first native build, and faithful port of the latest ACE IT ZIP UI are still required before this becomes a working phone installation. The current Expo screen is still the earlier starter screen; it is not yet the ZIP UI.
+The update channels and runtime policy are configured in this branch. The EAS project UUID, Expo account sign-in, and first native build are still required before this becomes a working phone installation. A first native UI slice has now replaced the old starter screen: splash, asset-class selector, market desk, search, watchlist, and a paper-trade sheet. This is not yet a complete one-to-one port of every screen, drawer, chart, event, IPO, real-estate module, or interaction in the latest ZIP. The latest ZIP remains the source of truth for the remaining port.
