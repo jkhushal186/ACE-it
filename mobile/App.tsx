@@ -1,3 +1,4 @@
+import { EXTRA_MARKET_DATA } from './data/marketUniverse';
 import NativeTradeSheet from './components/NativeTradeSheet';
 import RealEstateDesk from './components/RealEstateDesk';
 import React, { useMemo, useState } from 'react';
@@ -30,7 +31,8 @@ const data: Item[] = [
   { id: 'us-aapl', symbol: 'AAPL', name: 'Apple Inc.', price: 248.32, change: 0.87, currency: '$', asset: 'US Stocks', exchange: 'NASDAQ' },
   { id: 'us-tsla', symbol: 'TSLA', name: 'Tesla, Inc.', price: 412.60, change: -1.72, currency: '$', asset: 'US Stocks', exchange: 'NASDAQ' },
   { id: 'mf-niftybees', symbol: 'NIFTYBEES', name: 'Nippon India ETF Nifty 50', price: 274.82, change: 0.39, currency: '₹', asset: 'MF/ETF', exchange: 'NSE' },
-  { id: 'mf-goldbees', symbol: 'GOLDBEES', name: 'Nippon India ETF Gold BeES', price: 64.92, change: 1.00, currency: '₹', asset: 'MF/ETF', exchange: 'NSE' },
+  { id: 'mf-goldbees', symbol: 'GOLDBEES', name: 'Nippon India ETF Gold BeES', price: 64.92, change: 1.00, currency: '₹', asset: 'MF/ETF', exchange: 'NSE' },,
+  ...EXTRA_MARKET_DATA
 ];
 const fmt = (n: number, c: string) => c + n.toLocaleString('en-IN', { maximumFractionDigits: 2 });
 const nowLabel = () => new Date().toLocaleString();
