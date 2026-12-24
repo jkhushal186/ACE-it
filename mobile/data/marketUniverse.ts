@@ -1,6 +1,10 @@
-type Asset = 'Stocks' | 'MF/ETF' | 'Crypto' | 'US Stocks';
+type Asset = 'Stocks' | 'MF/ETF' | 'Crypto' | 'US Stocks' | 'Commodities';
 type Row = [string,string,string,number,number,Asset];
 const rows: Row[] = [
+['cmd-gold','GOLD','Gold Futures (10g)',78420,0.62,'Commodities'],
+['cmd-crude','CRUDEOIL','Crude Oil WTI Futures',5982,-0.93,'Commodities'],
+['cmd-silver','SILVER','Silver Futures (1kg)',92840,1.11,'Commodities'],
+['cmd-natgas','NATURALGAS','Natural Gas Futures',278.4,2.43,'Commodities'],
 ['stk-tcs','TCS','Tata Consultancy Services',4218.25,1.37,'Stocks'],
 ['stk-tatamotors','TATAMOTORS','Tata Motors Limited',948.15,2.79,'Stocks'],
 ['stk-sbin','SBIN','State Bank of India',836.4,1.9,'Stocks'],
@@ -93,6 +97,8 @@ const rows: Row[] = [
 ['us-ko','KO','The Coca-Cola Company',62.8,.4,'US Stocks'],
 ['us-dis','DIS','Walt Disney Company',112.4,.99,'US Stocks'],
 ];
-const exchange = (asset:Asset) => asset==='Stocks'||asset==='MF/ETF'?'NSE':asset==='Crypto'?'CRYPTO':'NASDAQ';
-const currency = (asset:Asset) => asset==='Stocks'||asset==='MF/ETF'?'₹':'$';
+const exchange = (asset:Asset) => asset==='Stocks'||asset==='MF/ETF'?'NSE':asset==='Crypto'?'CRYPTO':asset==='Commodities'?'MCX':'NASDAQ';
+const currency = (asset:Asset) => asset==='Stocks'||asset==='MF/ETF'||asset==='Commodities'?'₹':';
+export const EXTRA_MARKET_DATA = rows.map(([id,symbol,name,price,change,asset])=>({id,symbol,name,price,change,currency:currency(asset),asset,exchange:exchange(asset)}));
+;
 export const EXTRA_MARKET_DATA = rows.map(([id,symbol,name,price,change,asset])=>({id,symbol,name,price,change,currency:currency(asset),asset,exchange:exchange(asset)}));
